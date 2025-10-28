@@ -1,0 +1,166 @@
+:root {
+  --font-family-var: "Roboto-Bold", Helvetica, sans-serif;
+  --var-border-width: 1px;
+  --var-border-style: solid;
+  --var-border-color: rgba(0, 0, 0, 0);
+  --border-var: var(--var-border-width) var(--var-border-style)
+    var(--var-border-color);
+  --padding-block-inline-var: 5px 5px;
+  --margin-top-left-bottom-right-var: 5px 5px 5px 5px;
+}
+
+@font-face {
+  font-family: "Roboto-Bold", Helvetica, sans-serif;
+  src: local("/Roboto/Roboto-Bold.woff2") url("/Roboto/Roboto-Bold.woff2")
+    format("woff2");
+  font-weight: normal, bold;
+  font-style: normal;
+  font-display: swap;
+  font-variant: normal;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-family-var);
+}
+
+body {
+  font-family: var(--font-family-var);
+  background: rgba(0, 0, 0, 0);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden hidden;
+  margin: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.main-container {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: var(--border-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.sub-container {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-game-img-container {
+  background: rgba(0, 0, 0, 0);
+  width: 370px;
+  height: 620px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-game-img {
+  background: rgba(0, 0, 0, 0);
+  filter: drop-shadow(0 0 5px rgb(0, 0, 0));
+  width: 350px;
+  height: 600px;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  border-radius: 50px;
+  padding: 0px 0px;
+  margin: 1.5px 1.5px 1.5px 1.5px;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-game-title-container {
+  background: rgba(0, 0, 0, 0);
+  width: 920px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-game-title {
+  background: rgba(0, 0, 0, 0);
+  filter: drop-shadow(0 0 2px rgb(0, 0, 0));
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-origin: content-box;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  width: 900px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  text-align: center;
+  font-size: 56px;
+  color: rgba(0, 0, 0, 0);
+  text-decoration: none;
+}

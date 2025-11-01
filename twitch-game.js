@@ -1,11 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   const html = document.documentElement;
+
   const fontFamilyVar = "--font-family-var";
   const robotoBold = getComputedStyle(html)
     .getPropertyValue(fontFamilyVar)
     .trim();
+
   const varBorder = "--border-var";
   const borderVar = getComputedStyle(html).getPropertyValue(varBorder).trim();
+
   const body = document.body;
 
   body.style.fontFamily = robotoBold;
@@ -39,16 +42,24 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentGameId = null;
   let isVisible = false;
   let colorInterval = null;
+  let urlDataActive = false;
 
-  const client = new StreamerbotClient({
-    host: "127.0.0.1",
-    port: 8080,
-    endpoint: "/",
-    immediate: true,
-    subscribe: {
-      Twitch: ["Game"],
-    },
-  });
+  const params = new URLSearchParams(window.location.search);
+  const urlGameId = params.get("gameId");
+  const urlGame = params.get("game");
+
+  let client = null;
+  if (!urlGame || !urlGameId) {
+    client = new StreamerbotClient({
+      host: "127.0.0.1",
+      port: 8080,
+      endpoint: "/",
+      immediate: true,
+      subscribe: {
+        Twitch: ["Game"],
+      },
+    });
+  }
 
   function showGame() {
     if (isVisible) return;
@@ -209,34 +220,43 @@ document.addEventListener("DOMContentLoaded", () => {
     counter++;
   }
 
-  const params = new URLSearchParams(window.location.search);
-  const urlGameId = params.get("gameId");
-  const urlGame = params.get("game");
-
   if (urlGame && urlGameId) {
+    urlDataActive = true;
     updateGame(urlGame, urlGameId);
+    console.log("Game aus URL geladen:", urlGame, urlGameId);
   }
 
-  client.on("Twitch.Game", (data) => {
-    console.log("Game Update:", data);
+  if (client) {
+    client.on("Twitch.Game", (data) => {
+      if (urlDataActive) {
+        console.log(
+          "Streamer.bot Update ignoriert - URL-Daten haben Priorität"
+        );
+        return;
+      }
 
-    const game = data.game?.name || data.name || null;
-    const gameId = data.game?.id || data.id || null;
+      console.log("Game Update:", data);
 
-    updateGame(game, gameId);
-  });
+      const game = data.game?.name || data.name || null;
+      const gameId = data.game?.id || data.id || null;
 
-  client.on("connected", () => {
-    console.log("Streamer.bot verbunden!");
-  });
+      updateGame(game, gameId);
+    });
 
-  client.on("disconnected", () => {
-    console.warn("Streamer.bot getrennt!");
-  });
+    client.on("connected", () => {
+      console.log("Streamer.bot verbunden!");
+    });
 
-  client.on("error", (error) => {
-    console.error("Streamer.bot Fehler:", error);
-  });
+    client.on("disconnected", () => {
+      console.warn("Streamer.bot getrennt!");
+    });
+
+    client.on("error", (error) => {
+      console.error("Streamer.bot Fehler:", error);
+    });
+  } else {
+    console.log("Streamer.bot Client nicht initialisiert - URL-Modus aktiv");
+  }
 
   function handleResize() {
     const vw = window.innerWidth;
